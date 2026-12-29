@@ -9,7 +9,7 @@
 > Vehicle testing confirmed the R1.4 brake fix and R1.5 debounce on an M52TUB25 with MS42 0110C6.
 > Once armed, release requires five consecutive 0/0 samples and confirmation requires five consecutive 1/1 samples (about 50 ms each). The three MS43 variants retain their previous switching logic.
 >
-> [Windows EXE](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.5/MapSwitch_Patcher.exe) · [Windows x64 ZIP](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.5/HRT-Map-Switch-R1.5-windows-x64.zip) · [R1.5 source](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.5/HRT-Map-Switch-R1.5-source.zip)
+> [Download the latest stable Windows EXE](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/latest/download/MapSwitch_Patcher.exe) · [R1.5 Windows x64 ZIP](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.5/HRT-Map-Switch-R1.5-windows-x64.zip) · [R1.5 source](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.5/HRT-Map-Switch-R1.5-source.zip)
 
 R1.5 is the latest stable release for MS42 and MS43.
 
