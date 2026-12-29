@@ -1,5 +1,10 @@
 # Changelog - HRT Performance Map Switch
 
+## R1.5 (pre-release)
+
+- MS42 0110C6 requires five consecutive samples of both switches low to release, then five high to confirm. Mixed readings reset the pending count and skip pedal processing for that sample.
+- The initial hold, speed and RPM gates, timeout, pedal thresholds and MS43 algorithms are unchanged.
+
 ## R1.4 (pre-release)
 
 - MS42 0110C6 now requires BLS and BLTS both high for activation and confirmation. A tester reported success on an M52TUB25.

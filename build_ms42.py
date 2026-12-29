@@ -117,7 +117,7 @@ STAMP_FILE = 0x51F00
 # niedrig: 20 % gilt als getreten, unter 10 % als losgelassen.
 P = {'ARM': 500,          # Bremse 5 s halten -> scharf
      'IDLETO': 3000,      # 30 s ohne Eingabe -> Ende
-     'DEB': 5,            # Bestaetigungs-Bremse 50 ms entprellen
+     'DEB': 5,            # Release and confirmation: 5 consecutive 10 ms ticks
      'FBHOLD': 100,       # Nadel nach der letzten Anzeige noch 1 s halten
      'RPMMAX': 300,       # Motor gilt unter 300 1/min als aus
      'PEDHI': 0x3333,     # 20 % = getreten
@@ -203,19 +203,32 @@ def logic(bench=False, pedal_diag=False):
            ('MOVBRI', 4, 0), ('MOVBMR', 4, R_STATE),   # Zeit abgelaufen, Nadel laeuft aus
            ('JMPA', 'UC', 'mt_done'),
            ('label', 'mt_adj_cont')]
-    pr += brake_pressed('mt_adj_nobrake')
-    # Bremse getreten. Der Halte-Druck vom Scharfschalten zaehlt nicht.
-    pr += [('MOVBZRM', 4, R_BRKREL), ('CMPWRI', 4, 0), ('JMPA', 'Z', 'mt_show')]
+    # D555 is the confirmed release latch. D553 counts only the opposite
+    # stable level. A disagreement breaks the streak and skips pedal input.
+    pr += [('JNB', Q_FD02, BIT_BLS, 'mt_bls_low'),
+           ('JNB', Q_FD02, BIT_BLTS, 'mt_break_streak'),
+           ('MOVBZRM', 4, R_BRKREL), ('CMPWRI', 4, 0),
+           ('JMPR', 'NZ', 'mt_count_edge'),
+           ('label', 'mt_break_streak'),
+           ('MOVBRI', 4, 0), ('MOVBMR', 4, R_DEB),
+           ('JMPA', 'UC', 'mt_show'),
+           ('label', 'mt_bls_low'),
+           ('JB', Q_FD02, BIT_BLTS, 'mt_break_streak'),
+           ('MOVBZRM', 4, R_BRKREL), ('CMPWRI', 4, 0),
+           ('JMPA', 'NZ', 'mt_adj_nobrake'),
+           ('label', 'mt_count_edge'),
+           ('MOVBZRM', 4, R_DEB), ('ADDS', 4, 1), ('MOVBMR', 4, R_DEB),
+           ('CMPWRI', 4, P['DEB']), ('JMPA', 'C', 'mt_show'),
+           ('MOVBZRM', 4, R_BRKREL), ('CMPWRI', 4, 0),
+           ('JMPR', 'Z', 'mt_adj_nobrake'),
+           ('MOVBRI', 4, 0), ('MOVBMR', 4, R_DEB), ('MOVBMR', 4, R_BRKREL)]
     if bench:
-        pr += [('MOVBRI', 4, 1), ('MOVBMR', 4, R_PRESSED),     # Tipper = "Pedal getreten"
-               ('JMPA', 'UC', 'mt_show')]
+        pr += [('MOVBRI', 4, 1), ('MOVBMR', 4, R_PRESSED)]
     else:
-        pr += [('MOVBZRM', 4, R_DEB), ('ADDS', 4, 1), ('MOVBMR', 4, R_DEB),
-               ('CMPWRI', 4, P['DEB']), ('JMPA', 'C', 'mt_show'),
-               ('MOVBRI', 4, 0), ('MOVBMR', 4, R_STATE),       # bestaetigt -> fertig
-               ('MOVWRI', 4, 0), ('MOVWMR', 4, R_TIMER),
-               ('JMPA', 'UC', 'mt_show')]
-    pr += [('label', 'mt_adj_nobrake'),
+        pr += [('MOVBMR', 4, R_STATE),
+               ('MOVWRI', 4, 0), ('MOVWMR', 4, R_TIMER)]
+    pr += [('JMPA', 'UC', 'mt_show'),
+           ('label', 'mt_adj_nobrake'),
            ('MOVBRI', 4, 1), ('MOVBMR', 4, R_BRKREL),
            ('MOVBRI', 4, 0), ('MOVBMR', 4, R_DEB)]
     if not bench:
