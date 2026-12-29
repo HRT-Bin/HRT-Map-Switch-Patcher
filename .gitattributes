@@ -1,5 +1,6 @@
 * text=auto
 *.bat text eol=crlf
 *.xdf text eol=crlf
+Siemens_MS42_0110C6_ENG_512K_v1.3.xdf -text whitespace=cr-at-eol
 *.png binary
 *.ico binary

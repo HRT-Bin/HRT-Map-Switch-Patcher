@@ -3,7 +3,7 @@
 HRT Performance Map Switch Patcher - GUI
 
 Drag & drop an original 512 KB full read. The tool detects the ECU
-(MS43X001 or MS43 430069), patches the 3-slot map switch in and writes the
+(MS42 0110C6, MS43X001 or MS43 430069), patches the 3-slot map switch in and writes the
 patched bin + a matching XDF for TunerPro.
 
 Start:   python patcher_gui.py     (or double-click MapSwitch_Patcher.bat)
@@ -111,8 +111,8 @@ class App:
         body.pack(fill='both', expand=True, padx=18, pady=12)
         self.body = body
 
-        tk.Label(body, text='Supported: BMW Siemens MS43 with MS43X001 custom firmware '
-                 '(pedal or live switch) and MS43 430069.',
+        tk.Label(body, text='Supported: MS42 0110C6, MS43 430069 and MS43X001 '
+                 '(pedal or live switch).',
                  bg=BG, fg=DIM, font=(FONT, 9), anchor='w',
                  justify='left').pack(fill='x', pady=(0, 8))
 
@@ -272,7 +272,7 @@ class App:
                           'Please use the original (unpatched) read.' % (pe.id, pinfo),
                           'Already patched: %s %s' % (pe.id, pinfo))
                 return
-            self.fail('✗ No supported ECU detected (neither MS43X001 nor '
+            self.fail('✗ No supported ECU detected (expected MS42 0110C6, MS43X001 or '
                       'MS43 430069). Is it a 512 KB full read?',
                       'NOT detected - no matching engine.')
             return
@@ -360,8 +360,8 @@ class App:
         messagebox.showinfo(
             'About',
             '%s %s (%s)\n\n'
-            'A 3-slot map switch for BMW Siemens MS43 ECUs\n'
-            '(MS43X001 custom firmware and MS43 430069).\n\n'
+            'A 3-slot map switch for BMW Siemens MS42 and MS43 ECUs\n'
+            '(MS42 0110C6, MS43X001 and MS43 430069).\n\n'
             'Made by %s\n%s\n\n'
             'Free and open source under the GPL-3.0 (see NOTICE.md).\n'
             'Forks and re-releases must publish their full source\n'
@@ -374,9 +374,16 @@ class App:
 
 def main():
     root = TkinterDnD.Tk() if HAS_DND else tk.Tk()
+    if sys.argv[1:] == ['--self-test']:
+        from release_check import check
+        root.withdraw()
+        try:
+            return check(App(root))
+        finally:
+            root.destroy()
     App(root)
     root.mainloop()
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

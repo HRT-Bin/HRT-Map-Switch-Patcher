@@ -45,7 +45,12 @@ release a modified version.
 
 ## Third-party files
 
-`Siemens_MS43_MS43X001_512K.xdf` and `Siemens_MS43_MS430069_ENG_512K.xdf` are
-based on the XDFs published by the MS4x Dev Team / MS4x community and keep their
-original authorship. They are included so the patcher can generate matching
-XDFs for the patched bins.
+The following TunerPro definitions are credited to the MS4X Dev Team.
+The upstream projects identify GPL-3.0 as their license. HRT branding
+terms apply to HRT material. The original authorship is retained.
+
+- [MS42 0110C6](https://github.com/ms4x-net/ms42/blob/4b3f591ccb96399f06dd8bb13a2a9dcb9ca56c17/definitions/Siemens_MS42_0110C6_ENG_512K_v1.3.xdf), English 512 KiB v1.3, included unchanged.
+- [MS43 430069](https://github.com/ms4x-net/ms43/tree/main/definitions), English 512 KiB v1.15, retained from HRT commit 69c57f2. The current upstream v1.16 is a different version.
+- [MS43X001](https://github.com/ms4x-net/MS43X-Custom-Firmware/blob/6079a713ac877a0a76ac9de613fd2f8f2a07e3e2/MS43X001/definitions/Siemens_MS43_MS43X001_512K.xdf), 512 KiB v1.0.0. HRT corrected one RON98 ignition description to identify rolling anti-lag. Line endings may differ.
+
+No ECU firmware is distributed with this project.

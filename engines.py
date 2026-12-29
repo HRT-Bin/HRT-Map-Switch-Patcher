@@ -76,6 +76,20 @@ class Engine:
         return self._mx.build_xdf(base, verbose=False)
 
 
+class MS42Engine(Engine):
+    id = 'ms42'
+    name = 'MS42 Pedal Map Switch (3 slots, brake + throttle at standstill)'
+    ecu = 'BMW Siemens MS42 0110C6'
+
+    def __init__(self):
+        import build_ms42
+        import make_xdf_ms42
+        self._bx = build_ms42
+        self._mx = make_xdf_ms42
+        self.stamp_off = build_ms42.STAMP_FILE
+        self.base_xdf = _p('Siemens_MS42_0110C6_ENG_512K_v1.3.xdf')
+
+
 class MS43XEngine(Engine):
     id = 'ms43x'
     name = 'MS43X Pedal Map Switch (3 slots, brake + throttle at standstill)'
@@ -177,3 +191,4 @@ def detect_product(raw):
 register(MS43XEngine())
 register(MS43XLiveEngine())
 register(MS430069Engine())
+register(MS42Engine())

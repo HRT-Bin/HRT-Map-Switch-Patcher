@@ -4,7 +4,7 @@
 
 # HRT Performance Map Switch
 
-**A free, open-source 3-slot map switch for BMW Siemens MS43 ECUs**, made by
+**A free, open-source 3-slot map switch for BMW Siemens MS42 and MS43 ECUs**, made by
 [HRT Performance](https://hrtperformance-ulm.de).
 
 Drop in an original 512 KB full read, and the patcher adds three switchable
@@ -15,6 +15,7 @@ needle shows the active slot.
 
 | Variant | ECU / firmware | How you switch |
 |---|---|---|
+| **MS42 Pedal** | MS42 **0110C6** | Brake and throttle at standstill with engine off |
 | **MS43X Pedal** | MS43 with **MS43X001** custom firmware | At standstill with the engine off, using brake + throttle |
 | **MS43X Live** | MS43 with **MS43X001** custom firmware | While driving, using the cruise control **"+"** button (cruise off) |
 | **430069 Pedal** | MS43 stock software **430069** | At standstill with the engine off, using brake + throttle |
@@ -26,8 +27,8 @@ want the pedal or the live variant.
 
 ## Download & run
 
-**Windows exe:** download `MapSwitch_Patcher.exe` from the
-[Releases](../../releases) page and run it. No installation is needed.
+**Windows:** download the Windows x64 ZIP from the
+[Releases](https://github.com/HRT-Bin/MS43-Map-Switch-Patcher/releases) page, extract it and run `MapSwitch_Patcher.exe`. No Python installation is needed.
 
 **From source** (any OS with Python 3.11 or newer):
 
@@ -44,8 +45,8 @@ On Windows you can also double-click `MapSwitch_Patcher.bat`.
 2. Drag the original `.bin` into the window, or click the drop zone to choose it.
 3. Check the detected ECU. On MS43X001, choose **Pedal** or **Live**.
 4. Click **Patch & save**. The patcher writes the following files:
-   - `<name>_<ECU>_R1.2_MAPSWITCH.bin`, the patched firmware
-   - `<name>_<ECU>_R1.2.xdf`, the XDF for TunerPro with the categories
+   - `<name>_<ECU>_R1.3_MAPSWITCH.bin`, the patched firmware
+   - `<name>_<ECU>_R1.3.xdf`, the XDF for TunerPro with the categories
      *MAP SWITCH - Slot 1/2/3* and *Setup*
 5. Tune Slot 2 and Slot 3 in TunerPro. Slot 1 = the stock maps.
 6. **Correct the checksum** (e.g. with the MS4x tool), **then** flash.
@@ -61,7 +62,7 @@ from an unpatched original read.
 The tacho needle shows the selected slot: **1000 rpm = Slot 1, 2000 rpm =
 Slot 2, 3000 rpm = Slot 3**.
 
-**Pedal variant (MS43X and 430069):** ignition on, engine off, car stationary.
+**Pedal variants (MS42, MS43X and 430069):** ignition on, engine off, car stationary.
 1. Hold the brake pedal for about 5 s. The needle jumps to the current slot.
 2. Release the brake, then press the throttle and release it again. Each
    press moves to the next slot (1 → 2 → 3 → 1).
@@ -77,8 +78,7 @@ Slot 2, 3000 rpm = Slot 3**.
 Holding "-" still triggers rolling anti-lag, and "I/O" still triggers launch
 control, as before.
 
-The timings and thresholds are in the *MAP SWITCH - Setup* category of the
-XDF.
+On MS43, the *MAP SWITCH - Setup* category contains the timing and threshold settings. On MS42 it contains only the release major number. MS42 thresholds are compiled into the patch.
 
 ## What gets switched
 
@@ -93,11 +93,26 @@ The stock entries of switched maps are marked in the XDF. Disabled constants
 are renamed `[DISABLED -> MAP SWITCH ...]`, so you always know which entry
 the firmware really reads.
 
+## MS42 0110C6
+
+Each slot covers 13 maps. The 512 KiB English v1.3 definition is included.
+The patcher uses the input file as the source for all three slots. It does
+not bind the MS42 output to a vehicle or require an account.
+
+R1.3 is a pre-release. Software tests covered the patch and XDF outputs.
+Bench and vehicle validation of this build remain outstanding. Keep an
+untouched backup. Use an empty output folder to avoid overwriting earlier runs.
+If the log reports an XDF error or a skipped XDF, check the base definition
+before using the output.
+
 ## Command line
 
 Each patcher also runs on its own:
 
 ```
+python build_ms42.py original.bin out.bin
+python verify_ms42.py original.bin out.bin
+python make_xdf_ms42.py Siemens_MS42_0110C6_ENG_512K_v1.3.xdf out.xdf
 python build_ms43x.py       original.bin out.bin
 python build_ms43x_live.py  original.bin out.bin
 python build_pedal.py       original.bin out.bin     # MS43 430069
@@ -121,17 +136,20 @@ The result is `dist\MapSwitch_Patcher.exe`.
 |---|---|
 | `patcher_gui.py` | GUI (Tkinter) |
 | `engines.py` | Product registry: detection, patching, XDF per ECU |
-| `build_ms43x.py`, `build_ms43x_live.py`, `build_pedal.py` | Firmware patchers (C166 code + hooks) |
+| `build_ms42.py`, `build_ms43x.py`, `build_ms43x_live.py`, `build_pedal.py` | Firmware patchers (C166 code + hooks) |
 | `make_xdf_*.py` | XDF generators |
 | `asm166.py` | Minimal C166/C167 assembler |
 | `version.py` | Release number, branding, bin stamp |
-| `Siemens_MS43_*.xdf` | Base XDFs (MS4x Dev Team) |
+| `Siemens_MS4*.xdf` | Base XDFs (MS4x Dev Team) |
 
-## Need a tune?
+## Release checks
 
-The patcher gives you the slots, but the maps in Slot 2 and 3 still need to be
-tuned. **HRT Performance** can tune the slots for your car for a fee. Get in
-touch at [hrtperformance-ulm.de](https://hrtperformance-ulm.de).
+Build from a complete checkout with all three XDF files. The Windows build
+used Python 3.12.14, PyInstaller 6.22.3 and tkinterdnd2 0.7.0.
+Run `python check_windows.py dist/MapSwitch_Patcher.exe` from the project root.
+The check uses temporary synthetic inputs, exercises the GUI callbacks and
+compares BIN and XDF hashes with the source implementation. It does not test
+native file dialogs, drag and drop, TunerPro or ECU hardware.
 
 ## Credits
 

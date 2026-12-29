@@ -6,10 +6,16 @@ datas = [('Siemens_MS43_MS43X001_512K.xdf', '.'),
          ('Siemens_MS43_MS430069_ENG_512K.xdf', '.'),
          ('assets/hrt_logo.png', 'assets'),
          ('assets/hrt.ico', 'assets')]
+from pathlib import Path
+
+ms42_xdf = Path(SPECPATH) / 'Siemens_MS42_0110C6_ENG_512K_v1.3.xdf'
+if ms42_xdf.is_file():
+    datas.append((str(ms42_xdf), '.'))
 binaries = []
 hiddenimports = ['engines', 'version', 'asm166',
                  'build_ms43x', 'make_xdf_ms43x',
                  'build_ms43x_live', 'make_xdf_ms43x_live',
+                 'build_ms42', 'make_xdf_ms42',
                  'build_pedal', 'make_xdf_pedal']
 try:
     tmp_ret = collect_all('tkinterdnd2')
