@@ -5,7 +5,7 @@
 Scheme Major.Minor: big changes raise MAJOR, small fixes raise MINOR
 (e.g. R1 -> R1.1). Raise MAJOR or MINOR for EVERY release and extend the
 CHANGELOG. The number ends up in:
-  - output file names          (e.g. <bin>_MS43X_R1.3_MAPSWITCH.bin)
+  - output file names          (e.g. <bin>_MS43X_R1.4_MAPSWITCH.bin)
   - the patched bin            (8-byte stamp 'MSRV' + major(u16) + product + minor)
   - the XDF                    (header + entry MS_release)
 
@@ -14,7 +14,7 @@ License: GPL-3.0 with additional terms (attribution) - see LICENSE and NOTICE.md
 Original: https://github.com/HRT-Bin/HRT-Map-Switch-Patcher
 """
 MAJOR = 1
-MINOR = 3
+MINOR = 4
 DATE = '2026-12-29'
 
 VENDOR = 'HRT Performance'
@@ -38,6 +38,7 @@ def xdf_banner(variant=''):
 
 
 CHANGELOG = [
+    ('R1.4', '2026-12-29', 'MS42 0110C6 requires both brake switches for activation and confirmation.'),
     ('R1.3', '2026-12-29', 'MS42 0110C6 pedal switch with 13 maps and optional XDF generation.'),
     ('R1.2', '2026-10-24',
      'MS43X: no-lift-shift is now FULLY per slot. Besides c_conf_nls (since R1.1) '

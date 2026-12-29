@@ -161,8 +161,8 @@ def slot_layout():
 
 
 def brake_pressed(no):
-    """Bremse = BLS an UND BLTS aus; sonst Sprung nach `no`."""
-    return [('JNB', Q_FD02, BIT_BLS, no), ('JB', Q_FD02, BIT_BLTS, no)]
+    """MS42 0110C6 requires both processed brake switches high."""
+    return [('JNB', Q_FD02, BIT_BLS, no), ('JNB', Q_FD02, BIT_BLTS, no)]
 
 
 def logic(bench=False, pedal_diag=False):

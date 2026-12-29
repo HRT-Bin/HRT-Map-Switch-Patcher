@@ -5,12 +5,12 @@
 # HRT Performance Map Switch – MS42 & MS43
 
 > [!IMPORTANT]
-> **New in [R1.3 Pre-release](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/tag/R1.3) — Siemens MS42 0110C6 support**
-> Three pedal-selected slots, 13 maps per slot and a matching TunerPro XDF. R1.3 also supports all three MS43 variants. Bench and vehicle validation is still pending.
+> **New in [R1.4 Pre-release](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/tag/R1.4) — MS42 0110C6 brake fix**
+> Activation and confirmation now require both brake signals high. The three MS43 variants retain their previous switching logic.
 >
-> [Windows EXE](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.3/MapSwitch_Patcher.exe) · [Windows x64 ZIP](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.3/HRT-Map-Switch-R1.3-windows-x64.zip) · [R1.3 source](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.3/HRT-Map-Switch-R1.3-source.zip)
+> [Windows EXE](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.4/MapSwitch_Patcher.exe) · [Windows x64 ZIP](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.4/HRT-Map-Switch-R1.4-windows-x64.zip) · [R1.4 source](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.4/HRT-Map-Switch-R1.4-source.zip)
 
-**[R1.2 stable](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/tag/R1.2)** supports MS43 only. For MS42, use the R1.3 downloads above.
+**[R1.2 stable](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/tag/R1.2)** supports MS43 only. For MS42, use the R1.4 downloads above.
 
 **A free, open-source 3-slot map switch for BMW Siemens MS42 and MS43 ECUs**, made by
 [HRT Performance](https://hrtperformance-ulm.de).
@@ -23,7 +23,7 @@ needle shows the active slot.
 
 | Variant | ECU / firmware | How you switch |
 |---|---|---|
-| **MS42 Pedal (R1.3 pre-release)** | MS42 **0110C6** | At standstill with the engine off, using brake + throttle |
+| **MS42 Pedal (R1.4 pre-release)** | MS42 **0110C6** | At standstill with the engine off, using brake + throttle |
 | **MS43X Pedal** | MS43 with **MS43X001** custom firmware | At standstill with the engine off, using brake + throttle |
 | **MS43X Live** | MS43 with **MS43X001** custom firmware | While driving, using the cruise control **"+"** button (cruise off) |
 | **430069 Pedal** | MS43 stock software **430069** | At standstill with the engine off, using brake + throttle |
@@ -35,7 +35,7 @@ want the pedal or the live variant.
 
 ## Download & run
 
-**Windows:** [R1.2 stable EXE for MS43](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.2/MapSwitch_Patcher.exe) or [R1.3 pre-release for MS42 and MS43](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/tag/R1.3). No installation is needed.
+**Windows:** [R1.2 stable EXE for MS43](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.2/MapSwitch_Patcher.exe) or [R1.4 pre-release for MS42 and MS43](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/tag/R1.4). No installation is needed.
 
 **From source** (any OS with Python 3.11 or newer):
 
@@ -52,8 +52,8 @@ On Windows you can also double-click `MapSwitch_Patcher.bat`.
 2. Drag the original `.bin` into the window, or click the drop zone to choose it.
 3. Check the detected ECU. On MS43X001, choose **Pedal** or **Live**.
 4. Click **Patch & save**. The patcher writes the following files:
-   - `<name>_<ECU>_R1.3_MAPSWITCH.bin`, the patched firmware
-   - `<name>_<ECU>_R1.3.xdf`, the XDF for TunerPro with the categories
+   - `<name>_<ECU>_R1.4_MAPSWITCH.bin`, the patched firmware
+   - `<name>_<ECU>_R1.4.xdf`, the XDF for TunerPro with the categories
      *MAP SWITCH - Slot 1/2/3* and *Setup*
 5. Tune Slot 2 and Slot 3 in TunerPro. Slot 1 = the stock maps.
 6. **Correct the checksum** (e.g. with the MS4x tool), **then** flash.
@@ -106,8 +106,8 @@ Each slot covers 13 maps. The 512 KiB English v1.3 definition is included.
 The patcher uses the input file as the source for all three slots. It does
 not bind the MS42 output to a vehicle or require an account.
 
-R1.3 is a pre-release. Software tests covered the patch and XDF outputs.
-Bench and vehicle validation of this build remain outstanding. Keep an
+R1.4 is a pre-release. Software tests covered the patch and XDF outputs.
+A tester reported success with the brake fix on one M52TUB25. Other vehicles remain unverified. A brief switch mismatch while armed can count as release and cause early confirmation. Keep an
 untouched backup. Use an empty output folder to avoid overwriting earlier runs.
 If the log reports an XDF error or a skipped XDF, check the base definition
 before using the output.

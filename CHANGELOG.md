@@ -1,5 +1,11 @@
 # Changelog - HRT Performance Map Switch
 
+## R1.4 (pre-release)
+
+- MS42 0110C6 now requires BLS and BLTS both high for activation and confirmation. A tester reported success on an M52TUB25.
+- Pedal thresholds, speed and RPM gates and all MS43 algorithms are unchanged.
+- Known limitation when armed: a brief mismatch between switches can count as release. If both go high again for five ticks, the menu can close early.
+
 ## R1.3 (pre-release)
 
 - Added automatic detection of Siemens MS42 0110C6 full reads, three pedal-selected slots and 13 maps per slot.
