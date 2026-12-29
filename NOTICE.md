@@ -1,7 +1,7 @@
 # HRT Performance Map Switch - Copyright, license and additional terms
 
 Copyright (C) 2026 HRT Performance - https://hrtperformance-ulm.de
-Original project: https://github.com/HRT-Bin/MS43-Map-Switch-Patcher
+Original project: https://github.com/HRT-Bin/HRT-Map-Switch-Patcher
 
 This program is free software: you can redistribute it and/or modify it under
 the terms of the GNU General Public License as published by the Free Software
@@ -32,7 +32,7 @@ following notice, in the documentation (e.g. README) and, for versions with a
 user interface, in an "About" or info screen that the user can reach:
 
 > Based on the HRT Performance Map Switch by HRT Performance -
-> https://github.com/HRT-Bin/MS43-Map-Switch-Patcher
+> https://github.com/HRT-Bin/HRT-Map-Switch-Patcher
 
 **7(c) Modified versions.** Modified versions must be clearly marked as
 modified, with a different name or version label, and must not be presented as

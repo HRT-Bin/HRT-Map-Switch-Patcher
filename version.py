@@ -11,7 +11,7 @@ CHANGELOG. The number ends up in:
 
 (c) 2026 HRT Performance - https://hrtperformance-ulm.de
 License: GPL-3.0 with additional terms (attribution) - see LICENSE and NOTICE.md
-Original: https://github.com/HRT-Bin/MS43-Map-Switch-Patcher
+Original: https://github.com/HRT-Bin/HRT-Map-Switch-Patcher
 """
 MAJOR = 1
 MINOR = 3

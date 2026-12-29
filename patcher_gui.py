@@ -14,7 +14,7 @@ Bench test with a recovery path (bootmode/BDM) is mandatory.
 
 (c) 2026 HRT Performance - https://hrtperformance-ulm.de
 License: GPL-3.0 with additional terms (attribution) - see LICENSE and NOTICE.md
-Original: https://github.com/HRT-Bin/MS43-Map-Switch-Patcher
+Original: https://github.com/HRT-Bin/HRT-Map-Switch-Patcher
 """
 import os
 import sys
@@ -366,7 +366,7 @@ class App:
             'Free and open source under the GPL-3.0 (see NOTICE.md).\n'
             'Forks and re-releases must publish their full source\n'
             'and credit the original project:\n'
-            'github.com/HRT-Bin/MS43-Map-Switch-Patcher\n'
+            'github.com/HRT-Bin/HRT-Map-Switch-Patcher\n'
             'Base XDFs by the MS4x Dev Team (ms4x.net).\n\n'
             'Use at your own risk. For off-road / motorsport use only.'
             % (version.PRODUCT, version.TAG, version.DATE, version.VENDOR, version.URL))
