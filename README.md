@@ -5,13 +5,13 @@
 # HRT Performance Map Switch – MS42 & MS43
 
 > [!IMPORTANT]
-> **[R1.5 Latest Stable](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/tag/R1.5) — MS42 0110C6 brake debounce**
+> **[Latest stable release](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/latest) — MS42 & MS43**
 > Vehicle testing confirmed the R1.4 brake fix and R1.5 debounce on an M52TUB25 with MS42 0110C6.
 > Once armed, release requires five consecutive 0/0 samples and confirmation requires five consecutive 1/1 samples (about 50 ms each). The three MS43 variants retain their previous switching logic.
 >
-> [Download the latest stable Windows EXE](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/latest/download/MapSwitch_Patcher.exe) · [R1.5 Windows x64 ZIP](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.5/HRT-Map-Switch-R1.5-windows-x64.zip) · [R1.5 source](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.5/HRT-Map-Switch-R1.5-source.zip)
+> [Windows EXE](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/latest/download/MapSwitch_Patcher.exe) · [Windows x64 ZIP](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/latest/download/HRT-Map-Switch-windows-x64.zip) · [Source code ZIP](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/latest/download/HRT-Map-Switch-source.zip)
 
-R1.5 is the latest stable release for MS42 and MS43.
+These downloads follow the latest stable release for MS42 and MS43.
 
 **A free, open-source 3-slot map switch for BMW Siemens MS42 and MS43 ECUs**, made by
 [HRT Performance](https://hrtperformance-ulm.de).
@@ -36,7 +36,7 @@ want the pedal or the live variant.
 
 ## Download & run
 
-**Windows:** [R1.5 stable for MS42 and MS43](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/tag/R1.5). No installation is needed.
+**Windows:** [Latest stable release for MS42 and MS43](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/latest). No installation is needed.
 
 **From source** (any OS with Python 3.11 or newer):
 
