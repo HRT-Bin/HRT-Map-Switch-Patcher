@@ -5,12 +5,12 @@
 # HRT Performance Map Switch – MS42 & MS43
 
 > [!IMPORTANT]
-> **New in [R1.3 Pre-release](https://github.com/HRT-Bin/MS43-Map-Switch-Patcher/releases/tag/R1.3) — Siemens MS42 0110C6 support**
+> **New in [R1.3 Pre-release](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/tag/R1.3) — Siemens MS42 0110C6 support**
 > Three pedal-selected slots, 13 maps per slot and a matching TunerPro XDF. R1.3 also supports all three MS43 variants. Bench and vehicle validation is still pending.
 >
-> [Windows EXE](https://github.com/HRT-Bin/MS43-Map-Switch-Patcher/releases/download/R1.3/MapSwitch_Patcher.exe) · [Windows x64 ZIP](https://github.com/HRT-Bin/MS43-Map-Switch-Patcher/releases/download/R1.3/HRT-Map-Switch-R1.3-windows-x64.zip) · [R1.3 source](https://github.com/HRT-Bin/MS43-Map-Switch-Patcher/releases/download/R1.3/HRT-Map-Switch-R1.3-source.zip)
+> [Windows EXE](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.3/MapSwitch_Patcher.exe) · [Windows x64 ZIP](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.3/HRT-Map-Switch-R1.3-windows-x64.zip) · [R1.3 source](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.3/HRT-Map-Switch-R1.3-source.zip)
 
-**[R1.2 stable](https://github.com/HRT-Bin/MS43-Map-Switch-Patcher/releases/tag/R1.2)** supports MS43 only. The code on `main` is still R1.2. For MS42, use the R1.3 downloads above.
+**[R1.2 stable](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/tag/R1.2)** supports MS43 only. For MS42, use the R1.3 downloads above.
 
 **A free, open-source 3-slot map switch for BMW Siemens MS42 and MS43 ECUs**, made by
 [HRT Performance](https://hrtperformance-ulm.de).
@@ -35,7 +35,7 @@ want the pedal or the live variant.
 
 ## Download & run
 
-**Windows:** [R1.2 stable EXE for MS43](https://github.com/HRT-Bin/MS43-Map-Switch-Patcher/releases/download/R1.2/MapSwitch_Patcher.exe) or [R1.3 pre-release for MS42 and MS43](https://github.com/HRT-Bin/MS43-Map-Switch-Patcher/releases/tag/R1.3). No installation is needed.
+**Windows:** [R1.2 stable EXE for MS43](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.2/MapSwitch_Patcher.exe) or [R1.3 pre-release for MS42 and MS43](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/tag/R1.3). No installation is needed.
 
 **From source** (any OS with Python 3.11 or newer):
 
@@ -52,8 +52,8 @@ On Windows you can also double-click `MapSwitch_Patcher.bat`.
 2. Drag the original `.bin` into the window, or click the drop zone to choose it.
 3. Check the detected ECU. On MS43X001, choose **Pedal** or **Live**.
 4. Click **Patch & save**. The patcher writes the following files:
-   - `<name>_<ECU>_<release>_MAPSWITCH.bin`, the patched firmware
-   - `<name>_<ECU>_<release>.xdf`, the XDF for TunerPro with the categories
+   - `<name>_<ECU>_R1.3_MAPSWITCH.bin`, the patched firmware
+   - `<name>_<ECU>_R1.3.xdf`, the XDF for TunerPro with the categories
      *MAP SWITCH - Slot 1/2/3* and *Setup*
 5. Tune Slot 2 and Slot 3 in TunerPro. Slot 1 = the stock maps.
 6. **Correct the checksum** (e.g. with the MS4x tool), **then** flash.
@@ -85,7 +85,7 @@ Slot 2, 3000 rpm = Slot 3**.
 Holding "-" still triggers rolling anti-lag, and "I/O" still triggers launch
 control, as before.
 
-On MS43, the XDF includes timing and threshold settings under *MAP SWITCH - Setup*. On MS42 these values are fixed in the patch. Setup shows the release major number.
+On MS43, the *MAP SWITCH - Setup* category contains the timing and threshold settings. On MS42 it contains only the release major number. MS42 thresholds are compiled into the patch.
 
 ## What gets switched
 
@@ -100,11 +100,26 @@ The stock entries of switched maps are marked in the XDF. Disabled constants
 are renamed `[DISABLED -> MAP SWITCH ...]`, so you always know which entry
 the firmware really reads.
 
+## MS42 0110C6
+
+Each slot covers 13 maps. The 512 KiB English v1.3 definition is included.
+The patcher uses the input file as the source for all three slots. It does
+not bind the MS42 output to a vehicle or require an account.
+
+R1.3 is a pre-release. Software tests covered the patch and XDF outputs.
+Bench and vehicle validation of this build remain outstanding. Keep an
+untouched backup. Use an empty output folder to avoid overwriting earlier runs.
+If the log reports an XDF error or a skipped XDF, check the base definition
+before using the output.
+
 ## Command line
 
 Each patcher also runs on its own:
 
 ```
+python build_ms42.py original.bin out.bin
+python verify_ms42.py original.bin out.bin
+python make_xdf_ms42.py Siemens_MS42_0110C6_ENG_512K_v1.3.xdf out.xdf
 python build_ms43x.py       original.bin out.bin
 python build_ms43x_live.py  original.bin out.bin
 python build_pedal.py       original.bin out.bin     # MS43 430069
@@ -128,17 +143,20 @@ The result is `dist\MapSwitch_Patcher.exe`.
 |---|---|
 | `patcher_gui.py` | GUI (Tkinter) |
 | `engines.py` | Product registry: detection, patching, XDF per ECU |
-| `build_ms43x.py`, `build_ms43x_live.py`, `build_pedal.py` | Firmware patchers (C166 code + hooks) |
+| `build_ms42.py`, `build_ms43x.py`, `build_ms43x_live.py`, `build_pedal.py` | Firmware patchers (C166 code + hooks) |
 | `make_xdf_*.py` | XDF generators |
 | `asm166.py` | Minimal C166/C167 assembler |
 | `version.py` | Release number, branding, bin stamp |
-| `Siemens_MS43_*.xdf` | Base XDFs (MS4x Dev Team) |
+| `Siemens_MS4*.xdf` | Base XDFs (MS4x Dev Team) |
 
-## Need a tune?
+## Release checks
 
-The patcher gives you the slots, but the maps in Slot 2 and 3 still need to be
-tuned. **HRT Performance** can tune the slots for your car for a fee. Get in
-touch at [hrtperformance-ulm.de](https://hrtperformance-ulm.de).
+Build from a complete checkout with all three XDF files. The Windows build
+used Python 3.12.14, PyInstaller 6.22.3 and tkinterdnd2 0.7.0.
+Run `python check_windows.py dist/MapSwitch_Patcher.exe` from the project root.
+The check uses temporary synthetic inputs, exercises the GUI callbacks and
+compares BIN and XDF hashes with the source implementation. It does not test
+native file dialogs, drag and drop, TunerPro or ECU hardware.
 
 ## Credits
 
@@ -154,7 +172,7 @@ Released under the [GNU GPL-3.0](LICENSE) with additional terms, see
 In short: you are free to use, study and modify it. If you fork, modify or
 re-release it, you must publish your **complete source code** under the same
 license, **credit this project** (link to
-https://github.com/HRT-Bin/MS43-Map-Switch-Patcher) and mark your version as
+https://github.com/HRT-Bin/HRT-Map-Switch-Patcher) and mark your version as
 modified. The base XDFs come from the MS4x community project and keep their
 original authorship.
 

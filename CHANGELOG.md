@@ -1,5 +1,12 @@
 # Changelog - HRT Performance Map Switch
 
+## R1.3 (pre-release)
+
+- Added automatic detection of Siemens MS42 0110C6 full reads, three pedal-selected slots and 13 maps per slot.
+- Included the MS42 v1.3 base definition and matching XDF generator.
+- Added a standalone MS42 verifier and a Windows package self-test for all four variants.
+- Kept the MS43 patch algorithms and both existing MS43 base definitions unchanged. Output filenames and release stamps now use R1.3.
+
 ## Open-source release (2026-12-15)
 
 - Published as free and open-source software under the GPL-3.0 with an

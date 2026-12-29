@@ -7,3 +7,15 @@ dist/
 *.bin
 *.ori
 !assets/
+*.exe
+*.zip
+*.log
+*.i64
+*.idb
+*.xdf
+!/Siemens_MS42_0110C6_ENG_512K_v1.3.xdf
+!/Siemens_MS43_MS430069_ENG_512K.xdf
+!/Siemens_MS43_MS43X001_512K.xdf
+.env
+private/
+.pytest_cache/
