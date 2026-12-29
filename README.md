@@ -2,7 +2,15 @@
   <img src="assets/hrt_logo.png" alt="HRT Performance" height="44">
 </p>
 
-# HRT Performance Map Switch
+# HRT Performance Map Switch – MS42 & MS43
+
+> [!IMPORTANT]
+> **New in [R1.3 Pre-release](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/tag/R1.3) — Siemens MS42 0110C6 support**
+> Three pedal-selected slots, 13 maps per slot and a matching TunerPro XDF. R1.3 also supports all three MS43 variants. Bench and vehicle validation is still pending.
+>
+> [Windows EXE](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.3/MapSwitch_Patcher.exe) · [Windows x64 ZIP](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.3/HRT-Map-Switch-R1.3-windows-x64.zip) · [R1.3 source](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.3/HRT-Map-Switch-R1.3-source.zip)
+
+**[R1.2 stable](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/tag/R1.2)** supports MS43 only. For MS42, use the R1.3 downloads above.
 
 **A free, open-source 3-slot map switch for BMW Siemens MS42 and MS43 ECUs**, made by
 [HRT Performance](https://hrtperformance-ulm.de).
@@ -15,7 +23,7 @@ needle shows the active slot.
 
 | Variant | ECU / firmware | How you switch |
 |---|---|---|
-| **MS42 Pedal** | MS42 **0110C6** | Brake and throttle at standstill with engine off |
+| **MS42 Pedal (R1.3 pre-release)** | MS42 **0110C6** | At standstill with the engine off, using brake + throttle |
 | **MS43X Pedal** | MS43 with **MS43X001** custom firmware | At standstill with the engine off, using brake + throttle |
 | **MS43X Live** | MS43 with **MS43X001** custom firmware | While driving, using the cruise control **"+"** button (cruise off) |
 | **430069 Pedal** | MS43 stock software **430069** | At standstill with the engine off, using brake + throttle |
@@ -27,8 +35,7 @@ want the pedal or the live variant.
 
 ## Download & run
 
-**Windows:** download the Windows x64 ZIP from the
-[Releases](https://github.com/HRT-Bin/MS43-Map-Switch-Patcher/releases) page, extract it and run `MapSwitch_Patcher.exe`. No Python installation is needed.
+**Windows:** [R1.2 stable EXE for MS43](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.2/MapSwitch_Patcher.exe) or [R1.3 pre-release for MS42 and MS43](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/tag/R1.3). No installation is needed.
 
 **From source** (any OS with Python 3.11 or newer):
 
@@ -165,7 +172,7 @@ Released under the [GNU GPL-3.0](LICENSE) with additional terms, see
 In short: you are free to use, study and modify it. If you fork, modify or
 re-release it, you must publish your **complete source code** under the same
 license, **credit this project** (link to
-https://github.com/HRT-Bin/MS43-Map-Switch-Patcher) and mark your version as
+https://github.com/HRT-Bin/HRT-Map-Switch-Patcher) and mark your version as
 modified. The base XDFs come from the MS4x community project and keep their
 original authorship.
 
