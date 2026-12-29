@@ -5,12 +5,13 @@
 # HRT Performance Map Switch – MS42 & MS43
 
 > [!IMPORTANT]
-> **[R1.5 Pre-release](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/tag/R1.5) — MS42 0110C6 brake debounce**
+> **[R1.5 Latest Stable](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/tag/R1.5) — MS42 0110C6 brake debounce**
+> Vehicle testing confirmed the R1.4 brake fix and R1.5 debounce on an M52TUB25 with MS42 0110C6.
 > Once armed, release requires five consecutive 0/0 samples and confirmation requires five consecutive 1/1 samples (about 50 ms each). The three MS43 variants retain their previous switching logic.
 >
 > [Windows EXE](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.5/MapSwitch_Patcher.exe) · [Windows x64 ZIP](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.5/HRT-Map-Switch-R1.5-windows-x64.zip) · [R1.5 source](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.5/HRT-Map-Switch-R1.5-source.zip)
 
-**[R1.2 stable](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/tag/R1.2)** supports MS43 only. Use R1.5 for MS42.
+R1.5 is the latest stable release for MS42 and MS43.
 
 **A free, open-source 3-slot map switch for BMW Siemens MS42 and MS43 ECUs**, made by
 [HRT Performance](https://hrtperformance-ulm.de).
@@ -23,7 +24,7 @@ needle shows the active slot.
 
 | Variant | ECU / firmware | How you switch |
 |---|---|---|
-| **MS42 Pedal (R1.5 pre-release)** | MS42 **0110C6** | At standstill with the engine off, using brake + throttle |
+| **MS42 Pedal (R1.5 stable)** | MS42 **0110C6** | At standstill with the engine off, using brake + throttle |
 | **MS43X Pedal** | MS43 with **MS43X001** custom firmware | At standstill with the engine off, using brake + throttle |
 | **MS43X Live** | MS43 with **MS43X001** custom firmware | While driving, using the cruise control **"+"** button (cruise off) |
 | **430069 Pedal** | MS43 stock software **430069** | At standstill with the engine off, using brake + throttle |
@@ -35,7 +36,7 @@ want the pedal or the live variant.
 
 ## Download & run
 
-**Windows:** [R1.2 stable EXE for MS43](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/download/R1.2/MapSwitch_Patcher.exe) or [R1.5 pre-release for MS42 and MS43](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/tag/R1.5). No installation is needed.
+**Windows:** [R1.5 stable for MS42 and MS43](https://github.com/HRT-Bin/HRT-Map-Switch-Patcher/releases/tag/R1.5). No installation is needed.
 
 **From source** (any OS with Python 3.11 or newer):
 
@@ -106,8 +107,7 @@ Each slot covers 13 maps. The 512 KiB English v1.3 definition is included.
 The patcher uses the input file as the source for all three slots. It does
 not bind the MS42 output to a vehicle or require an account.
 
-R1.5 is a pre-release.
-R1.5 has not been validated in a vehicle. Mixed brake switch readings interrupt the debounce count. Keep an
+The vehicle test covered MS42 0110C6 on the M52TUB25 (B25). Other engine variants were outside its scope. Mixed brake switch readings interrupt the debounce count. Keep an
 untouched backup. Use an empty output folder to avoid overwriting earlier runs.
 If the log reports an XDF error or a skipped XDF, check the base definition
 before using the output.

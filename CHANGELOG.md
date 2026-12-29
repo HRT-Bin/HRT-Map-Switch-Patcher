@@ -1,13 +1,15 @@
 # Changelog - HRT Performance Map Switch
 
-## R1.5 (pre-release)
+## R1.5 (stable)
+
+- Vehicle testing confirmed brake release and confirmation on an M52TUB25 (B25) with MS42 0110C6.
 
 - MS42 0110C6 requires five consecutive samples of both switches low to release, then five high to confirm. Mixed readings reset the pending count and skip pedal processing for that sample.
 - The initial hold, speed and RPM gates, timeout, pedal thresholds and MS43 algorithms are unchanged.
 
 ## R1.4 (pre-release)
 
-- MS42 0110C6 now requires BLS and BLTS both high for activation and confirmation. A tester reported success on an M52TUB25.
+- MS42 0110C6 now requires BLS and BLTS both high for activation and confirmation. The brake fix was validated in a vehicle with an M52TUB25 (B25) and MS42 0110C6.
 - Pedal thresholds, speed and RPM gates and all MS43 algorithms are unchanged.
 - Known limitation when armed: a brief mismatch between switches can count as release. If both go high again for five ticks, the menu can close early.
 
